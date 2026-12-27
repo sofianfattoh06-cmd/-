@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جواب ليكِ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5a1025;--deep:#22040d;--gold:#d4af62;--light:#f6dfa4;--ivory:#fbf4e4;--w:min(86vw,440px)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Amiri',serif;color:var(--ivory);text-align:center;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 20%,#7a1a35,var(--wine) 40%,var(--deep)) fixed var(--deep)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:8}
+h1,h2,.ruq{font-family:'Aref Ruqaa',serif;color:var(--light)}
+#count{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--deep);transition:opacity .8s}
+#count span{font:700 9rem 'Aref Ruqaa',serif;color:var(--gold);text-shadow:0 0 40px var(--gold);animation:pop 1s infinite}
+@keyframes pop{from{transform:scale(1.5);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:.2}}
+.gone{opacity:0;pointer-events:none}
+main{position:relative;z-index:1;padding:0 16px 100px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:56px;perspective:1200px}
+h1{font-size:clamp(2rem,8vw,3.4rem)}
+.env{position:relative;width:var(--w);height:calc(var(--w)*.66);border:0;background:none;cursor:pointer;transform-style:preserve-3d;transform:rotateX(8deg);transition:transform 1s;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.env>*{position:absolute;display:block}
+.back{inset:0;background:#8c6a3c;border-radius:6px;box-shadow:0 35px 60px #000a}
+.slip{left:7%;right:7%;top:8%;height:84%;z-index:2;background:linear-gradient(135deg,#f3e3bd,#d9bd86);box-shadow:inset 0 0 30px #8a5a2b88;transition:transform 1.4s cubic-bezier(.3,.7,.2,1) .9s;font:2rem 'Aref Ruqaa',serif;color:var(--wine);padding-top:8%}
+.front{inset:0;z-index:3;border-radius:6px;background:linear-gradient(#f4e6c4,#cdae74);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(#e9d5a8,#d7ba82);clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.flap{left:0;top:0;width:100%;height:62%;z-index:4;transform-origin:top;transition:transform .9s,z-index 0s .45s;background:linear-gradient(#d9bc82,#efdcae);clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{left:50%;top:62%;z-index:5;width:72px;height:72px;margin:-36px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#b32b4b,#6d0f28 60%,#400817);box-shadow:0 5px 12px #0008,inset 0 0 0 6px #7e1531,inset 0 0 8px 8px #0004;font-size:2rem;line-height:72px;color:var(--light);transition:.4s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0;transform:scale(1.7)}
+.open .slip{transform:translateY(-72%)}
+.open{animation:none;transform:translateY(40px);cursor:default}
+#story{display:none}
+section{max-width:640px;margin:0 auto 80px}
+.paper{position:relative;color:#3d1a12;text-align:right;padding:40px 26px;font-size:1.3rem;line-height:2.1;border-radius:4px 14px 6px 12px;
+ background:radial-gradient(circle at 15% 10%,#b9854433,transparent 30%),radial-gradient(circle at 90% 85%,#8a5a2b44,transparent 35%),#f1e0b8;box-shadow:inset 0 0 70px #8a5a2b99,0 25px 60px #0009;animation:rise 1.2s both}
+@keyframes rise{from{opacity:0;transform:translateY(-90px) scale(.7) rotateX(30deg)}}
+#letter{white-space:pre-line;min-height:25em}
+h2{font-size:2.3rem;margin-bottom:8px}
+h2+p{color:var(--gold);font-size:1.2rem;margin-bottom:28px}
+.photo{width:210px;height:210px;margin:0 auto 20px;border-radius:50%;border:3px solid var(--gold);outline:1px solid var(--gold);outline-offset:9px;display:grid;place-items:center;background:#ffffff0d center/cover;box-shadow:0 0 45px #d4af6266;color:var(--gold)}
+.name{font-size:clamp(3rem,15vw,5rem);animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 8px var(--gold)}to{text-shadow:0 0 22px var(--gold),0 0 55px #ff7a9a}}
+.timer{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.timer div{padding:14px 4px;border:1px solid #d4af6277;border-radius:60px 60px 10px 10px;background:#0003}
+.timer b{display:block;font-size:2.4rem;color:var(--light);font-variant-numeric:tabular-nums}
+#mile{margin-top:24px;font-size:1.3rem}
+.btn{font:700 1.1rem 'Amiri',serif;padding:8px 22px;border:1px solid var(--gold);border-radius:40px;background:var(--wine);color:var(--light);cursor:pointer}
+#music{position:fixed;z-index:10;bottom:calc(16px + env(safe-area-inset-bottom));left:16px}
+button:focus-visible{outline:3px solid var(--light);outline-offset:5px}
+#party{position:fixed;inset:0;z-index:7;display:none;place-content:center;gap:16px;background:#22040ddd;padding:20px}
+#party h2{font-size:clamp(3rem,14vw,6rem);animation:float 2s infinite,glow 1.5s infinite alternate}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div id="count" aria-live="polite"><span>٣</span></div>
+
+<main>
+ <div class="hero">
+  <h1>فيه جواب مستنيكِ</h1>
+  <button class="env" id="env" aria-label="افتحي الظرف">
+   <span class="back"></span><span class="slip">ليكِ إنتِ</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+  </button>
+  <p id="hint">دوسي على الختم وافتحيه</p>
+ </div>
+
+ <div id="story">
+  <section class="paper"><p id="letter"></p></section>
+  <section>
+   <h2>بداية حكايتنا</h2><p>٢٠ أغسطس ٢٠٢٤</p>
+   <div class="photo" id="photo">صورتنا هنا</div>
+   <div class="ruq name" id="name">اسمك هنا</div>
+  </section>
+  <section>
+   <h2>بقالنا مع بعض</h2><p>وكل ثانية فيهم فارقة</p>
+   <div class="timer" id="timer"></div>
+   <p id="mile"></p>
+  </section>
+ </div>
+</main>
+
+<div id="party"><h2>١٠٠٠ يوم حب</h2><p class="ruq">ألف يوم وأنا لسه بختارك، وهفضل أختارك</p><button class="btn" id="close">كمّلي الحكاية</button></div>
+<button class="btn" id="music" aria-pressed="false">♪ شغّل المزيكا</button>
+
+<script>
+// ===== عدّل هنا =====
+const NAME = "اسمك هنا";
+const PHOTO = "";   // مثال: "photo.jpg"
+const SONG = "";    // مثال: "song.mp3" (لو فاضي هتشتغل نغمة هادية)
+const START = new Date(2024, 7, 20);
+const LETTER = `حبيبتي،
+
+من يوم ٢٠ أغسطس وأنا حاسس إن الدنيا بقت أحلى. مش عشان المشاكل خلصت، لأ، عشان بقى معايا حد أحكيله.
+
+بحب ضحكتك اللي بتطلع مرة واحدة، وبحب زعلك اللي ما بيطولش، وبحب إني ألاقي نفسي بدوّر عليكي في كل حاجة حلوة أشوفها.
+
+إنتِ مش بس حبيبتي، إنتِ صاحبتي وبيتي وراحة بالي.
+
+ولو رجع بيا الزمن، هختارك تاني، ومن أول يوم.
+
+بحبك قوي ❤`;
+// ====================
+
+const $ = id => document.getElementById(id);
+const ar = n => n.toLocaleString('ar-EG', {useGrouping:false});
+const rnd = (a,b) => a + Math.random()*(b-a);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('name').textContent = NAME;
+if (PHOTO) { $('photo').style.backgroundImage = `url("${PHOTO}")`; $('photo').textContent = ""; }
+
+// العد التنازلي
+let c = 3;
+const cd = setInterval(() => {
+  if (--c) $('count').firstChild.textContent = ar(c);
+  else { clearInterval(cd); $('count').classList.add('gone'); }
+}, 1000);
+
+// الخلفية والاحتفالات
+const bg = $('bg').getContext('2d'), fx = $('fx').getContext('2d');
+let W, H;
+function size() {
+  W = innerWidth; H = innerHeight;
+  for (const x of [bg, fx]) { x.canvas.width = W; x.canvas.height = H; }
+}
+size(); addEventListener('resize', size);
+const make = (n, type) => Array.from({length:n}, () => ({type, x:rnd(0,W), y:rnd(0,H), s:rnd(.5,1), p:rnd(0,7)}));
+const items = [...make(90,'star'), ...make(14,'heart'), ...make(calm?6:26,'petal')];
+let parts = [];
+
+function heart(x, y, s) {
+  bg.beginPath(); bg.moveTo(x, y+s*.3);
+  bg.bezierCurveTo(x-s, y-s*.6, x-s*.9, y+s*.5, x, y+s);
+  bg.bezierCurveTo(x+s*.9, y+s*.5, x+s, y-s*.6, x, y+s*.3);
+  bg.fill();
+}
+
+function draw(t) {
+  t /= 1000;
+  bg.clearRect(0,0,W,H);
+  for (const o of items) {
+    if (o.type === 'star') {
+      bg.fillStyle = `rgba(246,223,164,${.25+.6*Math.abs(Math.sin(t*o.s+o.p))})`;
+      bg.fillRect(o.x, o.y, o.s*2, o.s*2);
+      continue;
+    }
+    const up = o.type === 'heart';
+    if (!calm) { o.y += (up ? -.5 : 1) * o.s; o.x += Math.sin(t+o.p)*.6; }
+    if (o.y > H+30) o.y = -30;
+    if (o.y < -30) o.y = H+30;
+    if (up) { bg.fillStyle = 'rgba(255,110,140,.45)'; heart(o.x, o.y, 14*o.s); }
+    else {
+      bg.save(); bg.translate(o.x, o.y); bg.rotate(t*o.s+o.p); bg.scale(1, Math.abs(Math.sin(t+o.p))*.8+.2);
+      bg.fillStyle = '#c2294bbb'; bg.beginPath();
+      bg.moveTo(0,-10*o.s); bg.bezierCurveTo(14*o.s,-8,8,12*o.s,0,11*o.s); bg.bezierCurveTo(-8,12*o.s,-14*o.s,-8,0,-10*o.s);
+      bg.fill(); bg.restore();
+    }
+  }
+  fx.clearRect(0,0,W,H);
+  parts = parts.filter(p => p.life > 0 && p.y < H+20);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .985; p.life -= p.d;
+    fx.globalAlpha = Math.max(0, Math.min(1, p.life));
+    fx.fillStyle = p.c;
+    fx.fillRect(p.x, p.y, p.r, p.conf ? p.r*(.3+Math.abs(Math.sin(t*6+p.r))) : p.r);
+  }
+  fx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+const COLORS = ['#f6dfa4','#d4af62','#ff6f91','#fbf4e4','#e0364f'];
+const pick = () => COLORS[Math.random()*COLORS.length|0];
+function firework() {
+  const x = rnd(W*.15,W*.85), y = rnd(H*.1,H*.5), color = pick();
+  for (let i=0; i<60; i++) {
+    const a = rnd(0,7), v = rnd(1,5);
+    parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, g:.04, life:1, d:.012, r:3, c:color});
+  }
+}
+function fireworks(n) { for (let i=0; i<(calm?1:n); i++) setTimeout(firework, i*400); }
+function confetti() {
+  for (let i=0; i<(calm?30:220); i++)
+    parts.push({x:rnd(0,W), y:rnd(-H,0), vx:rnd(-1,1), vy:rnd(2,4), g:.01, life:4, d:.008, r:rnd(6,10), c:pick(), conf:true});
+}
+
+// المزيكا
+let audio, ac, loop, playing = false, step = 0;
+const notes = [261.6,329.6,392,523.3, 220,261.6,329.6,440, 174.6,220,261.6,349.2, 196,246.9,293.7,392];
+function pluck() {
+  const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+  o.frequency.value = notes[step++ % notes.length];
+  g.gain.setValueAtTime(.001, n);
+  g.gain.exponentialRampToValueAtTime(.12, n+.05);
+  g.gain.exponentialRampToValueAtTime(.001, n+1.8);
+  o.connect(g).connect(ac.destination); o.start(n); o.stop(n+2);
+}
+function setMusic(on) {
+  playing = on;
+  if (SONG) {
+    audio ||= Object.assign(new Audio(SONG), {loop:true});
+    on ? audio.play().catch(() => setLabel(false)) : audio.pause();
+  } else {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)();
+    clearInterval(loop);
+    if (on) { ac.resume(); pluck(); loop = setInterval(pluck, 450); }
+  }
+  setLabel(on);
+}
+function setLabel(on) {
+  playing = on;
+  $('music').textContent = on ? '❚❚ وقّف المزيكا' : '♪ شغّل المزيكا';
+  $('music').setAttribute('aria-pressed', on);
+}
+$('music').onclick = () => setMusic(!playing);
+
+// فتح الظرف والكتابة
+$('env').onclick = () => {
+  if ($('env').classList.contains('open')) return;
+  $('env').classList.add('open');
+  $('hint').textContent = '';
+  setMusic(true);
+  fireworks(7);
+  setTimeout(() => {
+    $('story').style.display = 'block';
+    $('story').scrollIntoView({behavior:'smooth'});
+    const chars = [...LETTER]; let i = 0;
+    const type = setInterval(() => {
+      $('letter').textContent = chars.slice(0, ++i).join('');
+      if (i >= chars.length) clearInterval(type);
+    }, 55);
+    tick();
+  }, 2600);
+};
+
+// العداد
+function addMonths(date, m) {
+  const d = new Date(date);
+  d.setDate(1); d.setMonth(d.getMonth()+m);
+  d.setDate(Math.min(date.getDate(), new Date(d.getFullYear(), d.getMonth()+1, 0).getDate()));
+  return d;
+}
+const target = new Date(START); target.setDate(target.getDate()+1000);
+const preview = location.hash === '#1000';
+let partied = false;
+function tick() {
+  const now = new Date();
+  let m = (now.getFullYear()-START.getFullYear())*12 + now.getMonth()-START.getMonth();
+  if (addMonths(START, m) > now) m--;
+  let s = Math.max(0, Math.floor((now - addMonths(START, m))/1000));
+  const vals = [Math.floor(m/12), m%12, Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60];
+  const labels = ['سنين','شهور','أيام','ساعات','دقايق','ثواني'];
+  $('timer').innerHTML = vals.map((v,i) => `<div><b>${ar(v)}</b>${labels[i]}</div>`).join('');
+  const left = Math.ceil((target - now)/86400000);
+  $('mile').textContent = left > 0 ? `فاضل ${ar(left)} يوم على يومنا رقم ١٠٠٠` : 'عدّينا الألف يوم سوا ❤';
+  if ((left <= 0 || preview) && !partied && $('env').classList.contains('open')) { partied = true; celebrate(); }
+}
+setInterval(() => { if ($('story').style.display === 'block') tick(); }, 1000);
+
+function celebrate() {
+  $('party').style.display = 'grid';
+  confetti(); fireworks(14);
+}
+$('close').onclick = () => $('party').style.display = 'none';
+</script>
+</body>
+</html>
